@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시니어 스포츠 건강 아카데미</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Arial', 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #27313f;
+            background: #f5f8fb;
+        }
+
+        header {
+            position: relative;
+            min-height: 520px;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(46, 204, 113, 0.45), transparent 28%),
+                radial-gradient(circle at 80% 30%, rgba(52, 152, 219, 0.42), transparent 28%),
+                linear-gradient(135deg, rgba(16, 42, 67, 0.92), rgba(39, 174, 96, 0.82)),
+                url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 105px 20px 90px;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            left: -5%;
+            bottom: -70px;
+            width: 110%;
+            height: 150px;
+            background: #f5f8fb;
+            transform: rotate(-3deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #eafff2;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: bold;
+            margin-bottom: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        header h1 {
+            font-size: 48px;
+            line-height: 1.18;
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 20px;
+            margin-bottom: 34px;
+            color: #ecfff4;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-button,
+        .sub-button {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .hero-button {
+            background: linear-gradient(135deg, #2ecc71, #16a085);
+            color: white;
+            box-shadow: 0 10px 25px rgba(22, 160, 133, 0.35);
+        }
+
+        .sub-button {
+            background: rgba(255,255,255,0.13);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.45);
+        }
+
+        .hero-button:hover,
+        .sub-button:hover,
+        .contact-button:hover {
+            transform: translateY(-3px);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(21, 37, 52, 0.92);
+            backdrop-filter: blur(12px);
+            text-align: center;
+            padding: 14px 10px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #2ecc71;
+        }
+
+        section {
+            padding: 78px 20px;
+            position: relative;
+        }
+
+        section:nth-of-type(even) {
+            background: linear-gradient(135deg, #eef8f2, #eef5ff);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            color: #183247;
+            margin-bottom: 13px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #2ecc71, #3498db);
+            border-radius: 999px;
+            margin: 15px auto 0;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #5b6b7a;
+            margin-bottom: 45px;
+            font-size: 18px;
+        }
+
+        .about-box,
+        .contact-box,
+        .lecture-box {
+            border-radius: 24px;
+            box-shadow: 0 14px 35px rgba(27, 55, 80, 0.12);
+        }
+
+        .about-box {
+            background: white;
+            padding: 38px;
+            text-align: left;
+            border: 1px solid rgba(39, 174, 96, 0.12);
+        }
+
+        .about-box p {
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .instructor-wrap {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            margin-top: 34px;
+            flex-wrap: wrap;
+            padding: 26px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #f7fff9, #f2f7ff);
+            border: 1px solid #d9efe2;
+        }
+
+        .photo-card {
+            width: 190px;
+            min-width: 190px;
+            border-radius: 22px;
+            padding: 10px;
+            background: linear-gradient(135deg, #2ecc71, #3498db);
+            box-shadow: 0 12px 26px rgba(39, 174, 96, 0.25);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+            background: #e9eef2;
+        }
+
+        .career-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .career-tags span {
+            background: white;
+            border: 1px solid #dcebe3;
+            color: #1f4f3b;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .profile-list {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .profile-item {
+            background: linear-gradient(135deg, #ffffff, #eefaf3);
+            padding: 16px;
+            border-radius: 15px;
+            font-weight: bold;
+            color: #234057;
+            border-left: 5px solid #2ecc71;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .program-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            padding: 32px 24px;
+            border-radius: 24px;
+            box-shadow: 0 14px 32px rgba(24, 50, 71, 0.11);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(52, 152, 219, 0.12);
+        }
+
+        .program-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 7px;
+            background: linear-gradient(90deg, #2ecc71, #3498db, #f1c40f);
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 42px rgba(24, 50, 71, 0.18);
+        }
+
+        .program-icon {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #e9fff1, #eaf4ff);
+            font-size: 42px;
+        }
+
+        .program-card h3 {
+            color: #183247;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .lecture-box {
+            background:
+                linear-gradient(135deg, rgba(24, 50, 71, 0.94), rgba(22, 160, 133, 0.90)),
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 48px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .lecture-box h2 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .lecture-list {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .lecture-item {
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 20px;
+            border-radius: 18px;
+            backdrop-filter: blur(6px);
+            font-weight: bold;
+        }
+
+        .contact-box {
+            background: white;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 42px;
+            text-align: center;
+            border: 1px solid rgba(52, 152, 219, 0.13);
+        }
+
+        .contact-box p {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        input, select, textarea {
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2ecc71 !important;
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.13);
+        }
+
+        .contact-button {
+            display: inline-block;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #2ecc71, #16a085);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 10px 22px rgba(22, 160, 133, 0.25);
+            transition: 0.25s;
+        }
+
+        footer {
+            background: #132432;
+            color: white;
+            text-align: center;
+            padding: 28px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .program-grid,
+            .lecture-list,
+            .profile-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                min-height: 460px;
+                padding: 78px 18px 70px;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            header p {
+                font-size: 17px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px 9px;
+                font-size: 14px;
+            }
+
+            .program-grid,
+            .lecture-list,
+            .profile-list {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 58px 18px;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .about-box,
+            .contact-box,
+            .lecture-box {
+                padding: 28px 22px;
+            }
+
+            .photo-card {
+                width: 100%;
+                max-width: 240px;
+                margin: 0 auto;
+            }
+        }
+    
+        .program-card {
+            cursor: pointer;
+        }
+
+        .program-detail {
+            display: none;
+            margin-top: 35px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 16px 38px rgba(24, 50, 71, 0.16);
+            border: 1px solid rgba(46, 204, 113, 0.18);
+        }
+
+        .program-detail.active {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .program-detail img {
+            width: 100%;
+            height: 100%;
+            min-height: 330px;
+            object-fit: cover;
+        }
+
+        .detail-content {
+            padding: 38px;
+            text-align: left;
+        }
+
+        .detail-content h3 {
+            font-size: 28px;
+            color: #183247;
+            margin-bottom: 16px;
+        }
+
+        .detail-content p {
+            margin-bottom: 15px;
+            color: #4d5f6f;
+            font-size: 17px;
+        }
+
+        .detail-list {
+            margin-top: 18px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .detail-list div {
+            background: #f1faf5;
+            border-left: 5px solid #2ecc71;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #234057;
+        }
+
+        .close-detail {
+            display: inline-block;
+            margin-top: 22px;
+            color: #16a085;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .program-detail.active {
+                grid-template-columns: 1fr;
+            }
+
+            .program-detail img {
+                min-height: 230px;
+            }
+
+            .detail-content {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header id="home">
+    <div class="hero-content">
+        <div class="hero-badge">Active Aging · Senior Sports · Recreation</div>
+        <h1>시니어 스포츠 건강 아카데미</h1>
+        <p>중장년과 시니어의 건강한 삶을 위한 운동 · 레크리에이션 · 평생교육 플랫폼</p>
+        <div class="hero-actions">
+            <a href="#contact" class="hero-button">상담 문의하기</a>
+            <a href="#programs" class="sub-button">프로그램 보기</a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="#home">홈</a>
+    <a href="#about">소개</a>
+    <a href="#programs">프로그램</a>
+    <a href="#lecture">강의</a>
+    <a href="#booking">예약</a>
+    <a href="#apply">신청</a>
+    <a href="#contact">문의</a>
+</nav>
+
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">아카데미 소개</h2>
+        <p class="section-subtitle">운동 경험과 교육 역량을 바탕으로 시니어 건강을 돕습니다.</p>
+
+        <div class="about-box">
+            <p>
+                시니어 스포츠 건강 아카데미는 중장년 및 시니어를 대상으로 건강운동, 파크골프,
+                레크리에이션, 체력관리 프로그램을 제공하는 교육형 건강 플랫폼입니다.
+            </p>
+            <p>
+                단순한 운동 지도를 넘어, 개인의 체력 수준과 생활환경을 고려하여 안전하고 지속 가능한
+                건강 습관 형성을 목표로 합니다.
+            </p>
+
+            <div class="instructor-wrap">
+                <div class="photo-card">
+                    <img src="profile.jpg" alt="강사 사진">
+                </div>
+
+                <div style="flex:1; min-width:260px;">
+                    <h3 style="margin-bottom:10px; color:#2c3e50;">대표 강사 소개</h3>
+                    <div class="career-tags">
+                        <span>체육학 학사</span>
+                        <span>노인 레크리에이션 지도사 2급</span>
+                        <span>다누리 인재교육 파크골프 전문강사</span>
+                        <span>군 복무 15년</span>
+                        <span>공무원 경력 20년</span>
+                    </div>
+                    <p style="margin-top:12px;">
+                        오랜 공직 경험과 체육 전문 지식을 바탕으로,
+                        시니어의 건강 증진과 삶의 질 향상을 위한 맞춤형 프로그램을 지도하고 있습니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="profile-list">
+                <div class="profile-item">체육학 기반 건강운동 지도</div>
+                <div class="profile-item">노인스포츠 및 레크리에이션 전문성</div>
+                <div class="profile-item">파크골프 · 골프 실전 경험</div>
+                <div class="profile-item">중장년 맞춤형 프로그램 운영</div>
+            </div>
+        </div>
+        </div>
+    </div>
+</section>
+
+<section id="programs">
+    <div class="container">
+        <h2 class="section-title">주요 프로그램</h2>
+        <p class="section-subtitle">건강, 운동, 여가를 통합한 맞춤형 프로그램입니다.</p>
+
+        <div class="program-grid">
+            <div class="program-card" onclick="showProgram('parkgolf')">
+                <div class="program-icon">⛳</div>
+                <h3>파크골프 지도</h3>
+                <p>기초 자세, 거리 조절, 코스 운영, 실기시험 대비까지 단계별로 지도합니다.</p>
+            </div>
+
+            <div class="program-card" onclick="showProgram('fitness')">
+                <div class="program-icon">💪</div>
+                <h3>시니어 체력 향상</h3>
+                <p>근력, 유연성, 평형성, 심폐지구력 향상을 위한 안전한 운동 프로그램을 제공합니다.</p>
+            </div>
+
+            <div class="program-card" onclick="showProgram('recreation')">
+                <div class="program-icon">🎵</div>
+                <h3>레크리에이션 활동</h3>
+                <p>웃음, 놀이, 음악, 신체활동을 결합하여 활기찬 여가문화를 지원합니다.</p>
+            </div>
+        </div>
+
+        <div id="parkgolf" class="program-detail">
+            <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1200&q=80" alt="파크골프 지도 이미지">
+            <div class="detail-content">
+                <h3>파크골프 지도</h3>
+                <p>파크골프는 시니어에게 적합한 생활스포츠로, 무리한 체력 부담 없이 걷기, 집중력, 균형감각을 함께 기를 수 있습니다.</p>
+                <p>기초 자세부터 티샷, 어프로치, 퍼팅, 코스 운영 전략까지 단계별로 지도합니다.</p>
+                <div class="detail-list">
+                    <div>대상: 파크골프 입문자, 시니어 동호인, 실기시험 준비자</div>
+                    <div>내용: 그립, 스탠스, 방향성, 거리 조절, 코스 매니지먼트</div>
+                    <div>효과: 걷기 운동, 집중력 향상, 사회적 교류 확대</div>
+                </div>
+                <span class="close-detail" onclick="hidePrograms()">닫기</span>
+            </div>
+        </div>
+
+        <div id="fitness" class="program-detail">
+            <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto=format&fit=crop&w=1200&q=80" alt="노인 운동 이미지">
+            <div class="detail-content">
+                <h3>시니어 체력 향상</h3>
+                <p>시니어 체력 향상 프로그램은 근력, 유연성, 평형성, 심폐지구력을 안전하게 높이는 데 중점을 둡니다.</p>
+                <p>개인의 체력 수준에 따라 강도를 조절하며, 낙상 예방과 일상생활 기능 향상을 목표로 합니다.</p>
+                <div class="detail-list">
+                    <div>대상: 중장년, 시니어, 체력 저하를 느끼는 분</div>
+                    <div>내용: 스트레칭, 근력운동, 균형운동, 걷기운동</div>
+                    <div>효과: 낙상 예방, 체력 유지, 생활 활력 증진</div>
+                </div>
+                <span class="close-detail" onclick="hidePrograms()">닫기</span>
+            </div>
+        </div>
+
+        <div id="recreation" class="program-detail">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" alt="레크리에이션 활동 이미지">
+            <div class="detail-content">
+                <h3>레크리에이션 활동</h3>
+                <p>레크리에이션 활동은 놀이, 음악, 웃음, 신체활동을 결합하여 시니어의 정서적 안정과 사회적 참여를 돕습니다.</p>
+                <p>기관, 복지관, 평생교육 프로그램에 맞게 참여형 수업으로 구성할 수 있습니다.</p>
+                <div class="detail-list">
+                    <div>대상: 복지관, 경로당, 평생교육기관, 시니어 단체</div>
+                    <div>내용: 몸풀기 놀이, 음악 활동, 팀 활동, 인지 자극 게임</div>
+                    <div>효과: 웃음, 소통, 사회성 회복, 정서 안정</div>
+                </div>
+                <span class="close-detail" onclick="hidePrograms()">닫기</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="lecture">
+    <div class="container">
+        <div class="lecture-box">
+            <h2>강의 및 교육 분야</h2>
+            <p>스포츠지도사, 노인건강, 레크리에이션, 체력평가 분야의 교육 콘텐츠를 제공합니다.</p>
+
+            <div class="lecture-list">
+                <div class="lecture-item" onclick="showLecture('lecture1')">스포츠지도사 필기 대비</div>
+                <div class="lecture-item" onclick="showLecture('lecture2')">노인 건강운동 이론</div>
+                <div class="lecture-item" onclick="showLecture('lecture3')">현장 실습 및 프로그램 기획</div>
+            </div>
+
+            <!-- 상세 내용은 하나만 유지 -->
+        </div>
+    </div>
+</section>
+
+<section id="booking">
+    <div class="container">
+        <h2 class="section-title">상담 및 프로그램 예약</h2>
+        <p class="section-subtitle">파크골프 지도, 시니어 건강운동, 레크리에이션 강의를 예약 상담으로 연결합니다.</p>
+
+        <div class="program-grid">
+            <div class="program-card">
+                <div class="program-icon">📅</div>
+                <h3>1단계 상담 신청</h3>
+                <p>희망 프로그램, 지역, 인원, 목표를 간단히 확인합니다.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">📝</div>
+                <h3>2단계 일정 조율</h3>
+                <p>개인 지도, 단체 강의, 기관 프로그램 일정과 장소를 협의합니다.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">✅</div>
+                <h3>3단계 프로그램 진행</h3>
+                <p>체력 수준과 목적에 맞춰 안전하고 실질적인 교육을 진행합니다.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="apply">
+    <div class="container">
+        <h2 class="section-title">강의 신청 폼</h2>
+        <p class="section-subtitle">아래 내용을 작성해 문의하면 상담을 진행할 수 있습니다.</p>
+
+        <div class="contact-box">
+            <form action="mailto:example@email.com" method="post" enctype="text/plain" style="text-align:left;">
+                <label>성함</label>
+                <input type="text" name="name" placeholder="성함을 입력하세요" required style="width:100%; padding:13px; margin:8px 0 18px; border:1px solid #ccc; border-radius:8px;">
+
+                <label>연락처</label>
+                <input type="text" name="phone" placeholder="연락처를 입력하세요" required style="width:100%; padding:13px; margin:8px 0 18px; border:1px solid #ccc; border-radius:8px;">
+
+                <label>희망 프로그램</label>
+                <select name="program" style="width:100%; padding:13px; margin:8px 0 18px; border:1px solid #ccc; border-radius:8px;">
+                    <option>파크골프 지도</option>
+                    <option>시니어 체력 향상 프로그램</option>
+                    <option>레크리에이션 강의</option>
+                    <option>스포츠지도사/자격시험 강의</option>
+                    <option>기타 상담</option>
+                </select>
+
+                <label>문의 내용</label>
+                <textarea name="message" rows="5" placeholder="희망 일정, 장소, 인원, 목적 등을 적어주세요" style="width:100%; padding:13px; margin:8px 0 18px; border:1px solid #ccc; border-radius:8px;"></textarea>
+
+                <button type="submit" class="contact-button" style="border:none; cursor:pointer;">신청 내용 이메일로 보내기</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">문의하기</h2>
+        <p class="section-subtitle">강의, 프로그램, 상담 문의를 남겨주세요.</p>
+
+        <div class="contact-box">
+            <p><strong>전화</strong> 010-0000-0000</p>
+            <p><strong>이메일</strong> example@email.com</p>
+            <p><strong>운영 지역</strong> 대구 · 경북 지역 중심</p>
+            <a href="mailto:example@email.com" class="contact-button">이메일 문의하기</a>
+            <a href="https://open.kakao.com/o/카카오톡오픈채팅주소" class="contact-button" style="background-color:#f1c40f; color:#2c3e50; margin-left:10px;" target="_blank">카카오톡 문의하기</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 시니어 스포츠 건강 아카데미. All Rights Reserved.</p>
+</footer>
+
+<script>
+    function showProgram(programId) {
+        const details = document.querySelectorAll('.program-detail');
+        details.forEach(function(detail) {
+            detail.classList.remove('active');
+        });
+
+        const selected = document.getElementById(programId);
+        selected.classList.add('active');
+        selected.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hidePrograms() {
+        const details = document.querySelectorAll('.program-detail');
+        details.forEach(function(detail) {
+            detail.classList.remove('active');
+        });
+    }
+
+    function showLecture(id) {
+        const items = document.querySelectorAll('#lecture .program-detail');
+        items.forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function hideLectures() {
+        const items = document.querySelectorAll('#lecture .program-detail');
+        items.forEach(el => el.classList.remove('active'));
+    }
+</script>
+
+</body>
+</html>
